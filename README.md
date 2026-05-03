@@ -1,4 +1,4 @@
-# 小米 TTS for 阅读 
+# 小米 TTS for 阅读
 
 为 [legado](https://github.com/gedoor/legado) 阅读 App 提供小米 MiMo TTS 语音合成服务。
 
@@ -6,7 +6,7 @@
 
 ## 功能特性
 
-- 支持模型: 🎤 mimo-v2.5-tts · 🎨 mimo-v2.5-tts-voicedesign · 🔊 mimo-v2.5-tts-voiceclone · 📦 mimo-v2-tts
+- 支持模型: mimo-v2.5-tts · mimo-v2.5-tts-voicedesign · mimo-v2.5-tts-voiceclone · mimo-v2-tts
 - 支持 legado 阅读 App 一键导入
 - 语音风格控制（开心、悲伤、东北话、粤语、唱歌等）
 - 情感控制、角色扮演
@@ -65,7 +65,7 @@
 
 ## 风格示例
 
-### 基础风格 
+### 基础风格
 
 ```
 <style>开心</style>明天就是周五了，真开心！
@@ -76,9 +76,8 @@
 <style>唱歌</style>原谅我这一生不羁放纵爱自由
 <style>悄悄话</style>我跟你说个秘密...
 ```
- 
 
-###  角色扮演
+### 角色扮演
 
 ```
 <style>孙悟空</style>俺老孙来也！
@@ -88,21 +87,48 @@
 
 ## 快速部署
 
-### Vercel 部署（推荐）
+### Docker Compose 部署（推荐）
+
+#### 1. 克隆项目
+
+```bash
+git clone https://github.com/auto8624/mitts.git
+cd mitts
+```
+
+#### 2. 启动服务
+
+```bash
+docker-compose up -d
+```
+
+服务默认运行在 `http://localhost:8099`
+
+#### 停止服务
+
+```bash
+docker-compose down
+```
+
+#### 查看日志
+
+```bash
+docker-compose logs -f
+```
+
+### Vercel 部署
 
 [![Deploy to Vercel](https://vercel.com/button)](https://vercel.com/new)
 
 fork 本项目后，点击上方按钮进入 Vercel，选择并导入您的仓库即可一键部署。部署完成后在页面手动输入 API Key 即可使用。
-
-
 
 ### 本地部署
 
 #### 1. 克隆项目
 
 ```bash
-git clone https://github.com/ISuuuu/xiaomitts.git
-cd xiaomitts
+git clone https://github.com/auto8624/mitts.git
+cd mitts
 ```
 
 #### 2. 安装依赖
@@ -137,8 +163,8 @@ pm2 start python --name "mitts" -- main.py
 
 ## 导入到阅读 App
 
-1. 在本项目页面输入 API Key，点击 **直接导入** 
- **或者**
+1. 在本项目页面输入 API Key，点击 **直接导入**
+   **或者**
 1. **扫码导入**  浏览器中获取链接
 2. 打开阅读 App
 3. 点击屏幕中心 弹出菜单 长按**朗读** → **朗读引擎**

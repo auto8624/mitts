@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  mitts:
+    build: .
+    container_name: mitts
+    ports:
+      - "8099:8099"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./templates:/app/templates
